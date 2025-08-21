@@ -46,6 +46,8 @@ export const createItem = (data) =>
 export const updateItem = (data) =>
   axios.put(`${API_BASE}/item`, null, { params: data });
 
+export const deleteItem = (itemId) =>
+  axios.delete(`${API_BASE}/item`, { params: { itemId } });
 
 export async function createBill(billData) {
   try {

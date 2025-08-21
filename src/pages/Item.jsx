@@ -1,6 +1,6 @@
 // src/pages/Items.jsx
 import { useEffect, useState } from "react";
-import { getItems, createItem, updateItem } from "../services/api";
+import { getItems, createItem, updateItem, deleteItem } from "../services/api";
 
 export default function Items() {
   const [items, setItems] = useState([]);
@@ -33,6 +33,13 @@ export default function Items() {
       quantity: item.quantity
     });
     setEditId(item.Id);
+  };
+
+  const handleDelete = async (itemId) => {
+    if (window.confirm("Are you sure you want to delete this item?")) {
+      await deleteItem(itemId);
+      fetchItems();
+    }
   };
 
   return (
@@ -68,7 +75,8 @@ export default function Items() {
                   <td>{item.unitPrice}</td>
                   <td>{item.quantity}</td>
                   <td>
-                    <button className="btn btn-warning btn-sm" onClick={() => handleEdit(item)}>Edit</button>
+                    <button className="btn btn-warning btn-sm me-2" onClick={() => handleEdit(item)}>Edit</button>
+                    <button className="btn btn-danger btn-sm" onClick={() => handleDelete(item.Id)}>Delete</button>
                   </td>
                 </tr>
               ))}
